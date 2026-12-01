@@ -1,0 +1,74 @@
+/* ==========================================================================
+   FIVE WORLDS — global.css
+   Reset, tokens, canvas WebGL e mensagens discretas.
+   ========================================================================== */
+
+:root {
+  --color-bg: #030409;
+  --color-ink: #e8ebf4;
+  --color-ink-soft: #9aa1b8;
+  --font-display: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* --- Canvas WebGL: único renderer da aplicação ------------------------- */
+#webgl {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  opacity: 0; /* revelado pela animação de abertura (app.js) */
+  touch-action: none; /* o arraste do dedo controla a câmera, não a rolagem da página */
+}
+
+/* Vinheta barata (CSS) que aprofunda as bordas sem custo de GPU extra */
+#vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 46%,
+    transparent 32%,
+    rgba(3, 4, 9, 0.78) 100%
+  );
+}
+
+/* --- Mensagens discretas (falhas, avisos) ------------------------------ */
+#notice {
+  position: fixed;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 8;
+  max-width: min(90vw, 32rem);
+  padding: 0.6rem 1.1rem;
+  font-size: 0.95rem;
+  font-style: italic;
+  text-align: center;
+  color: var(--color-ink-soft);
+  background: rgba(3, 4, 9, 0.7);
+  border: 1px solid rgba(154, 161, 184, 0.25);
+  border-radius: 999px;
+}
+#notice[hidden] {
+  display: none;
+}

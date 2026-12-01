@@ -1,0 +1,62 @@
+/* ==========================================================================
+   FIVE WORLDS — controls.css
+   Véu de transição e botão de retorno (Etapa 04).
+   A Etapa 07 acrescenta aqui os controles de música (play, volume, progresso).
+   ========================================================================== */
+
+/* Véu de tela cheia que cobre a troca de cena, com as cores do mundo */
+#veil {
+  --veil-core: #ffffff;
+  --veil-mid: #3a4a7a;
+  --veil-deep: #030409;
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--veil-core) 0%,
+    var(--veil-mid) 38%,
+    var(--veil-deep) 100%
+  );
+}
+
+#return-button {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 1.25rem);
+  left: calc(env(safe-area-inset-left) + 1.25rem);
+  z-index: 7;
+  padding: 0.55rem 1.2rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  color: var(--color-ink-soft);
+  background: rgba(3, 4, 9, 0.35);
+  border: 1px solid rgba(154, 161, 184, 0.3);
+  border-radius: 999px;
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+#return-button[hidden] {
+  display: none;
+}
+
+#return-button:hover,
+#return-button:focus-visible {
+  color: var(--color-ink);
+  border-color: rgba(232, 235, 244, 0.7);
+  background: rgba(3, 4, 9, 0.6);
+}
+
+#return-button:focus-visible {
+  outline: 2px solid rgba(232, 235, 244, 0.8);
+  outline-offset: 3px;
+}

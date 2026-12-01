@@ -1,0 +1,88 @@
+/* ==========================================================================
+   FIVE WORLDS — gateway.css
+   Título integrado à composição e rótulo do portal em foco.
+   ========================================================================== */
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.5rem, 1.4vh, 0.9rem);
+  padding: calc(env(safe-area-inset-top) + clamp(1.5rem, 6vh, 4rem)) 1rem 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+#title {
+  margin: 0;
+  /* padding-left compensa o letter-spacing final e centraliza o texto de verdade */
+  padding-left: 0.42em;
+  font-size: clamp(1.3rem, 4.2vw, 3.6rem);
+  font-weight: 300;
+  letter-spacing: 0.42em;
+  line-height: 1;
+  color: var(--color-ink);
+  text-shadow: 0 0 40px rgba(160, 185, 255, 0.28);
+  opacity: 0;
+}
+
+#tagline {
+  margin: 0;
+  padding-left: 0.18em;
+  font-size: clamp(0.68rem, 1.3vw, 0.95rem);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  color: var(--color-ink-soft);
+  opacity: 0;
+}
+
+/* --- Rótulo do portal em foco ------------------------------------------ */
+#portal-label {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + clamp(2.8rem, 9vh, 5.5rem));
+  width: max-content;
+  max-width: 92vw;
+  text-align: center;
+  z-index: 6; /* acima do véu, para o nome do mundo aparecer na chegada */
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 10px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+#portal-label.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.portal-label__name {
+  margin: 0;
+  padding-left: 0.3em;
+  font-size: clamp(1.1rem, 2.4vw, 1.8rem);
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.portal-label__artist {
+  margin: 0.45rem 0 0;
+  font-size: clamp(0.85rem, 1.4vw, 1.1rem);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #portal-label {
+    transform: translate(-50%, 0);
+    transition: opacity 0.2s linear;
+  }
+}
